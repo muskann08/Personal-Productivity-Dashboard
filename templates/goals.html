@@ -1,0 +1,41 @@
+<section class="page-overview premium-card">
+    <div class="page-overview__copy">
+        <p class="section-kicker">Goal workspace</p>
+        <h2>Turn targets into visible progress.</h2>
+        <p>Set measurable goals, update milestones, and keep your deadlines and completion rates easy to review.</p>
+    </div>
+    <div class="page-overview__meta">
+        <div class="overview-tile"><span>Set</span><strong>Clear targets</strong></div>
+        <div class="overview-tile"><span>Update</span><strong>Current progress</strong></div>
+        <div class="overview-tile"><span>Review</span><strong>Completion status</strong></div>
+    </div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Add goal</p><h3>Create a goal</h3></div></div>
+        <form method="post" action="/goals/add" class="form-grid">
+            <label class="field field--full"><span>Goal title</span><input type="text" name="title" required></label>
+            <label class="field field--full"><span>Description</span><textarea name="description" rows="4"></textarea></label>
+            <label class="field"><span>Target value</span><input type="number" name="target_value" min="1" value="10"></label>
+            <label class="field"><span>Current value</span><input type="number" name="current_value" min="0" value="0"></label>
+            <label class="field field--full"><span>Deadline</span><input type="date" name="deadline"></label>
+            <button class="btn" type="submit">Add Goal</button>
+        </form>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Momentum</p><h3>Goal statistics</h3></div></div>
+        <div class="feature-banner feature-banner--goal">
+            <div>
+                <strong>Progress tracking</strong>
+                <p>Update values and deadlines so your dashboard reflects current progress.</p>
+            </div>
+            <span class="badge badge--done">Stay on target</span>
+        </div>
+        <div class="mini-grid">{{summary_cards}}</div>
+    </article>
+</section>
+<section class="panel premium-card">
+    <div class="panel-head"><div><p class="section-kicker">Goal list</p><h3>Track goals</h3></div></div>
+    <div class="item-list">{{goal_rows}}</div>
+</section>

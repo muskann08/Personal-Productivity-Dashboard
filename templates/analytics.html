@@ -1,0 +1,480 @@
+<section class="panel premium-card analytics-hero">
+  <div class="panel-head">
+    <div>
+      <p class="section-kicker">Insights</p>
+      <h3>Workspace performance analytics</h3>
+    </div>
+    <div class="filter-row analytics-filter-row">
+      <button type="button" class="filter-chip is-active" data-analytics-filter="all">All</button>
+      <button type="button" class="filter-chip" data-analytics-filter="daily">Daily</button>
+      <button type="button" class="filter-chip" data-analytics-filter="weekly">Weekly</button>
+      <button type="button" class="filter-chip" data-analytics-filter="monthly">Monthly</button>
+    </div>
+  </div>
+  <p class="analytics-intro">Track how Tasks, Habits, and Goals perform together with clear daily, weekly, and monthly
+    charts, plus focused status views for better planning.</p>
+  <div class="analytics-highlights">{{analytics_highlights}}</div>
+</section>
+
+<section class="stats-grid">{{stats_cards}}</section>
+
+<section class="grid-two">
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="panel-head">
+      <div>
+        <p class="section-kicker">Overview</p>
+        <h3>Performance summary</h3>
+      </div>
+    </div>
+    <div class="analytics-summary-grid">{{workspace_summary_cards}}</div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="panel-head">
+      <div>
+        <p class="section-kicker">Task breakdown</p>
+        <h3>Category performance</h3>
+      </div>
+    </div>
+    <div class="report-list">{{category_rows}}</div>
+  </article>
+</section>
+
+<section class="grid-three analytics-comparison-grid">
+  <article class="panel premium-card" data-analytics-panel="daily all">
+    <div class="chart-card chart-card--single chart-card--performance">
+      <div class="chart-card__head">
+        <strong>Daily Performance</strong>
+        <span>Tasks completed, habits checked, and goal progress added over the last 7 days</span>
+      </div>
+      <canvas id="workspaceDailyChart" aria-label="Daily workspace performance chart">Daily workspace performance
+        chart</canvas>
+      <div class="chart-meta" id="workspaceDailyMeta" aria-live="polite"></div>
+    </div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="weekly all">
+    <div class="chart-card chart-card--single chart-card--performance">
+      <div class="chart-card__head">
+        <strong>Weekly Performance</strong>
+        <span>Grouped comparison of each area across recent weeks</span>
+      </div>
+      <canvas id="workspaceWeeklyChart" aria-label="Weekly workspace performance chart">Weekly workspace performance
+        chart</canvas>
+      <div class="chart-meta" id="workspaceWeeklyMeta" aria-live="polite"></div>
+    </div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="monthly all">
+    <div class="chart-card chart-card--single chart-card--performance">
+      <div class="chart-card__head">
+        <strong>Monthly Performance</strong>
+        <span>Longer-term momentum across Tasks, Habits, and Goals</span>
+      </div>
+      <canvas id="workspaceMonthlyChart" aria-label="Monthly workspace performance chart">Monthly workspace performance
+        chart</canvas>
+      <div class="chart-meta" id="workspaceMonthlyMeta" aria-live="polite"></div>
+    </div>
+  </article>
+</section>
+
+<section class="grid-three">
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="chart-card chart-card--single">
+      <div class="chart-card__head">
+        <strong>Task Completion Balance</strong>
+        <span>Completed vs pending task ratio</span>
+      </div>
+      <canvas id="taskCompletionChart" aria-label="Task completion balance chart">Task completion balance chart</canvas>
+      <div class="chart-meta" id="taskCompletionMeta" aria-live="polite"></div>
+    </div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="chart-card chart-card--single">
+      <div class="chart-card__head">
+        <strong>Goal Completion Status</strong>
+        <span>Completed goals compared with active goals</span>
+      </div>
+      <canvas id="goalCompletionChart" aria-label="Goal completion status chart">Goal completion status chart</canvas>
+      <div class="chart-meta" id="goalCompletionMeta" aria-live="polite"></div>
+    </div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="chart-card chart-card--single">
+      <div class="chart-card__head">
+        <strong>Task Categories</strong>
+        <span>Distribution of workload by category</span>
+      </div>
+      <canvas id="categoryChart" aria-label="Task category distribution chart">Task category distribution chart</canvas>
+      <div class="chart-meta" id="categoryChartMeta" aria-live="polite"></div>
+    </div>
+  </article>
+</section>
+
+<section class="grid-two">
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="panel-head">
+      <div>
+        <p class="section-kicker">Recommendations</p>
+        <h3>Best next actions</h3>
+      </div>
+    </div>
+    <div class="report-list">{{insight_rows}}</div>
+  </article>
+  <article class="panel premium-card" data-analytics-panel="all">
+    <div class="panel-head">
+      <div>
+        <p class="section-kicker">Reading guide</p>
+        <h3>How to use these charts</h3>
+      </div>
+    </div>
+    <div class="analytics-guide">
+      <div class="report-item premium-card">
+        <div class="report-item__top"><span>Daily chart</span><strong>Spot short-term consistency</strong></div>
+        <p>Use it to see whether your output is balanced across tasks, habit check-ins, and goal progress each day.</p>
+      </div>
+      <div class="report-item premium-card">
+        <div class="report-item__top"><span>Weekly chart</span><strong>Compare steady execution</strong></div>
+        <p>Use weekly bars to understand which area is getting the most attention and which one needs support.</p>
+      </div>
+      <div class="report-item premium-card">
+        <div class="report-item__top"><span>Monthly chart</span><strong>Measure momentum</strong></div>
+        <p>Look for stronger growth in goal progress, stable habit check-ins, and rising task completion over time.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  window.ppdAnalyticsData = {
+    dailyLabels: {{daily_labels}},
+    weeklyLabels: {{weekly_labels}},
+    monthlyLabels: {{monthly_labels}},
+    taskDailyValues: {{task_daily_values}},
+    habitDailyValues: {{habit_daily_values}},
+    goalDailyValues: {{goal_daily_values}},
+    taskWeeklyValues: {{task_weekly_values}},
+    habitWeeklyValues: {{habit_weekly_values}},
+    goalWeeklyValues: {{goal_weekly_values}},
+    taskMonthlyValues: {{task_monthly_values}},
+    habitMonthlyValues: {{habit_monthly_values}},
+    goalMonthlyValues: {{goal_monthly_values}},
+    taskCompletionRate: {{completion_rate}},
+    taskCompleted: {{task_completed}},
+    taskPending: {{task_pending}},
+    goalCompleted: {{goal_completed}},
+    goalActive: {{goal_active}},
+    goalCompletionRate: {{goal_completion_rate}},
+    categoryLabels: {{category_labels}},
+    categoryValues: {{category_values}}
+  };
+
+  (function () {
+    const data = window.ppdAnalyticsData;
+    if (!data) return;
+
+    const sum = (values) => (values || []).reduce((total, value) => total + value, 0);
+    const bestIndex = (values) => {
+      if (!values || !values.length) return -1;
+      return values.reduce((best, value, index, list) => (value > list[best] ? index : best), 0);
+    };
+    const css = (name, fallback) => {
+      const value = getComputedStyle(document.body).getPropertyValue(name).trim() || getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return value || fallback;
+    };
+    const palette = {
+      task: css("--primary", "#6c63ff"),
+      habit: css("--success", "#22c55e"),
+      goal: "#f59e0b",
+      border: css("--border", "#dbe3ee"),
+      text: css("--text", "#0f172a"),
+      muted: css("--muted", "#64748b"),
+      panel: css("--card-soft", "#f1f5f9"),
+      surface: css("--card", "#ffffff")
+    };
+
+    const setupCanvas = (canvasId) => {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const width = Math.max(Math.round(rect.width || 320), 320);
+      const height = Math.max(Math.round(rect.height || 240), 240);
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      return { canvas, ctx, width, height };
+    };
+
+    const drawEmpty = (ctx, width, height, message) => {
+      ctx.fillStyle = palette.muted;
+      ctx.font = "600 14px Aptos, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(message, width / 2, height / 2);
+      ctx.textAlign = "left";
+    };
+
+    const drawLegend = (ctx, items, width, height) => {
+      let x = 16;
+      let y = height - 14;
+      ctx.font = "12px Aptos, Segoe UI, sans-serif";
+      items.forEach((item) => {
+        ctx.fillStyle = item.color;
+        ctx.fillRect(x, y - 8, 10, 10);
+        x += 16;
+        ctx.fillStyle = palette.text;
+        ctx.fillText(item.label, x, y);
+        x += ctx.measureText(item.label).width + 18;
+        if (x > width - 120) {
+          x = 16;
+          y += 16;
+        }
+      });
+    };
+
+    const drawGrid = (ctx, frame, maxValue) => {
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1;
+      ctx.fillStyle = palette.muted;
+      ctx.font = "12px Aptos, Segoe UI, sans-serif";
+      for (let index = 0; index <= 4; index += 1) {
+        const y = frame.top + ((frame.bottom - frame.top) / 4) * index;
+        ctx.beginPath();
+        ctx.moveTo(frame.left, y);
+        ctx.lineTo(frame.right, y);
+        ctx.stroke();
+        const value = Math.round(maxValue - (maxValue / 4) * index);
+        ctx.fillText(String(value), 8, y + 4);
+      }
+    };
+
+    const renderMeta = (targetId, items) => {
+      const host = document.getElementById(targetId);
+      if (!host) return;
+      host.innerHTML = items.map((item) => `
+      <div class="chart-meta__item">
+        <span>${String(item.label)}</span>
+        <strong>${String(item.value)}</strong>
+      </div>
+    `).join("");
+    };
+
+    const drawMultiLine = (canvasId, labels, datasets) => {
+      const chart = setupCanvas(canvasId);
+      if (!chart || !labels.length) return;
+      const { ctx, width, height } = chart;
+      const maxValue = Math.max(...datasets.flatMap((dataset) => dataset.values), 0);
+      if (maxValue <= 0) {
+        drawEmpty(ctx, width, height, "No performance data yet");
+        return;
+      }
+      const frame = { left: 40, right: width - 18, top: 18, bottom: height - 44 };
+      drawGrid(ctx, frame, maxValue);
+      const step = labels.length > 1 ? (frame.right - frame.left) / (labels.length - 1) : 0;
+      datasets.forEach((dataset) => {
+        const points = dataset.values.map((value, index) => ({
+          x: frame.left + step * index,
+          y: frame.bottom - (value / maxValue) * (frame.bottom - frame.top)
+        }));
+        ctx.beginPath();
+        points.forEach((point, index) => {
+          if (index === 0) ctx.moveTo(point.x, point.y);
+          else {
+            const previous = points[index - 1];
+            const cx = (previous.x + point.x) / 2;
+            ctx.bezierCurveTo(cx, previous.y, cx, point.y, point.x, point.y);
+          }
+        });
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = dataset.color;
+        ctx.stroke();
+        points.forEach((point) => {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = dataset.color;
+          ctx.fill();
+        });
+      });
+      ctx.fillStyle = palette.text;
+      ctx.font = "12px Aptos, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      labels.forEach((label, index) => ctx.fillText(String(label), frame.left + step * index, height - 24));
+      ctx.textAlign = "left";
+      drawLegend(ctx, datasets.map((dataset) => ({ label: dataset.label, color: dataset.color })), width, height);
+    };
+
+    const drawGroupedBars = (canvasId, labels, datasets) => {
+      const chart = setupCanvas(canvasId);
+      if (!chart || !labels.length) return;
+      const { ctx, width, height } = chart;
+      const maxValue = Math.max(...datasets.flatMap((dataset) => dataset.values), 0);
+      if (maxValue <= 0) {
+        drawEmpty(ctx, width, height, "No comparison data yet");
+        return;
+      }
+      const frame = { left: 40, right: width - 18, top: 18, bottom: height - 44 };
+      drawGrid(ctx, frame, maxValue);
+      const slot = (frame.right - frame.left) / labels.length;
+      const groupWidth = Math.min(78, slot * 0.8);
+      const barWidth = Math.max(10, Math.floor(groupWidth / datasets.length) - 4);
+      labels.forEach((label, labelIndex) => {
+        const startX = frame.left + slot * labelIndex + (slot - groupWidth) / 2;
+        datasets.forEach((dataset, datasetIndex) => {
+          const value = dataset.values[labelIndex] || 0;
+          const barHeight = (value / maxValue) * (frame.bottom - frame.top);
+          const x = startX + datasetIndex * (barWidth + 4);
+          const y = frame.bottom - barHeight;
+          ctx.fillStyle = dataset.color;
+          ctx.fillRect(x, y, barWidth, barHeight);
+        });
+        ctx.fillStyle = palette.text;
+        ctx.font = "12px Aptos, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(label), startX + groupWidth / 2, height - 24);
+      });
+      ctx.textAlign = "left";
+      drawLegend(ctx, datasets.map((dataset) => ({ label: dataset.label, color: dataset.color })), width, height);
+    };
+
+    const drawDonut = (canvasId, labels, values, colors, centerText, emptyLabel) => {
+      const chart = setupCanvas(canvasId);
+      if (!chart) return;
+      const { ctx, width, height } = chart;
+      const total = sum(values);
+      if (total <= 0) {
+        drawEmpty(ctx, width, height, emptyLabel);
+        return;
+      }
+      const centerX = width / 2;
+      const centerY = height / 2 - 6;
+      const radius = Math.min(width, height) * 0.24;
+      const inner = radius * 0.58;
+      let start = -Math.PI / 2;
+      values.forEach((value, index) => {
+        const angle = (value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, start, start + angle);
+        ctx.closePath();
+        ctx.fillStyle = colors[index];
+        ctx.fill();
+        start += angle;
+      });
+      ctx.beginPath();
+      ctx.fillStyle = palette.surface;
+      ctx.arc(centerX, centerY, inner, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = palette.text;
+      ctx.font = "700 24px Aptos, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(centerText, centerX, centerY + 8);
+      ctx.textAlign = "left";
+      drawLegend(ctx, labels.map((label, index) => ({ label, color: colors[index] })), width, height);
+    };
+
+    const drawPie = (canvasId, labels, values, colors) => {
+      const chart = setupCanvas(canvasId);
+      if (!chart) return;
+      const { ctx, width, height } = chart;
+      const total = sum(values);
+      if (total <= 0) {
+        drawEmpty(ctx, width, height, "No category data yet");
+        return;
+      }
+      const centerX = width / 2;
+      const centerY = height / 2 - 6;
+      const radius = Math.min(width, height) * 0.23;
+      let start = -Math.PI / 2;
+      values.forEach((value, index) => {
+        const angle = (value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, start, start + angle);
+        ctx.closePath();
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.fill();
+        start += angle;
+      });
+      drawLegend(ctx, labels.map((label, index) => ({ label, color: colors[index % colors.length] })), width, height);
+    };
+
+    const renderAnalyticsPage = () => {
+      const dailyDatasets = [
+        { label: "Tasks", values: data.taskDailyValues, color: palette.task },
+        { label: "Habits", values: data.habitDailyValues, color: palette.habit },
+        { label: "Goals", values: data.goalDailyValues, color: palette.goal }
+      ];
+      const weeklyDatasets = [
+        { label: "Tasks", values: data.taskWeeklyValues, color: palette.task },
+        { label: "Habits", values: data.habitWeeklyValues, color: palette.habit },
+        { label: "Goals", values: data.goalWeeklyValues, color: palette.goal }
+      ];
+      const monthlyDatasets = [
+        { label: "Tasks", values: data.taskMonthlyValues, color: palette.task },
+        { label: "Habits", values: data.habitMonthlyValues, color: palette.habit },
+        { label: "Goals", values: data.goalMonthlyValues, color: palette.goal }
+      ];
+      const dailyCombined = data.dailyLabels.map((_, index) => (data.taskDailyValues[index] || 0) + (data.habitDailyValues[index] || 0) + (data.goalDailyValues[index] || 0));
+      const weeklyCombined = data.weeklyLabels.map((_, index) => (data.taskWeeklyValues[index] || 0) + (data.habitWeeklyValues[index] || 0) + (data.goalWeeklyValues[index] || 0));
+      const monthlyCombined = data.monthlyLabels.map((_, index) => (data.taskMonthlyValues[index] || 0) + (data.habitMonthlyValues[index] || 0) + (data.goalMonthlyValues[index] || 0));
+      const categoryBest = bestIndex(data.categoryValues);
+      const dailyBest = bestIndex(dailyCombined);
+      const weeklyBest = bestIndex(weeklyCombined);
+      const monthlyBest = bestIndex(monthlyCombined);
+      const totalByArea = dailyDatasets.map((dataset) => ({ label: dataset.label, total: sum(dataset.values) }));
+      totalByArea.sort((left, right) => right.total - left.total);
+
+      drawMultiLine("workspaceDailyChart", data.dailyLabels, dailyDatasets);
+      drawGroupedBars("workspaceWeeklyChart", data.weeklyLabels, weeklyDatasets);
+      drawGroupedBars("workspaceMonthlyChart", data.monthlyLabels, monthlyDatasets);
+      drawDonut("taskCompletionChart", ["Completed", "Pending"], [data.taskCompleted, data.taskPending], [palette.habit, palette.border], `${data.taskCompletionRate}%`, "No task completion data yet");
+      drawDonut("goalCompletionChart", ["Completed", "Active"], [data.goalCompleted, data.goalActive], [palette.habit, palette.task], `${data.goalCompletionRate}%`, "No goal completion data yet");
+      drawPie("categoryChart", data.categoryLabels, data.categoryValues, [palette.task, palette.habit, palette.goal, "#ef4444", "#14b8a6"]);
+
+      renderMeta("workspaceDailyMeta", [
+        { label: "Best day", value: dailyBest >= 0 ? `${data.dailyLabels[dailyBest]} (${dailyCombined[dailyBest]})` : "N/A" },
+        { label: "Top area", value: totalByArea[0] ? `${totalByArea[0].label} (${totalByArea[0].total})` : "N/A" },
+        { label: "7-day output", value: sum(dailyCombined) }
+      ]);
+      renderMeta("workspaceWeeklyMeta", [
+        { label: "Best week", value: weeklyBest >= 0 ? `${data.weeklyLabels[weeklyBest]} (${weeklyCombined[weeklyBest]})` : "N/A" },
+        { label: "Task total", value: sum(data.taskWeeklyValues) },
+        { label: "Habit total", value: sum(data.habitWeeklyValues) }
+      ]);
+      renderMeta("workspaceMonthlyMeta", [
+        { label: "Best month", value: monthlyBest >= 0 ? `${data.monthlyLabels[monthlyBest]} (${monthlyCombined[monthlyBest]})` : "N/A" },
+        { label: "Goal progress", value: sum(data.goalMonthlyValues) },
+        { label: "Monthly output", value: sum(monthlyCombined) }
+      ]);
+      renderMeta("taskCompletionMeta", [
+        { label: "Completed", value: data.taskCompleted },
+        { label: "Pending", value: data.taskPending },
+        { label: "Productivity", value: `${data.taskCompletionRate}%` }
+      ]);
+      renderMeta("goalCompletionMeta", [
+        { label: "Completed goals", value: data.goalCompleted },
+        { label: "Active goals", value: data.goalActive },
+        { label: "Completion", value: `${data.goalCompletionRate}%` }
+      ]);
+      renderMeta("categoryChartMeta", [
+        { label: "Top category", value: categoryBest >= 0 ? data.categoryLabels[categoryBest] : "No data" },
+        { label: "Tasks", value: categoryBest >= 0 ? data.categoryValues[categoryBest] : 0 },
+        { label: "Categories", value: data.categoryLabels.length }
+      ]);
+    };
+
+    const schedule = () => {
+      renderAnalyticsPage();
+      requestAnimationFrame(renderAnalyticsPage);
+      setTimeout(renderAnalyticsPage, 150);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", schedule, { once: true });
+    } else {
+      schedule();
+    }
+    window.addEventListener("load", schedule);
+    window.addEventListener("resize", renderAnalyticsPage);
+  }());
+</script>

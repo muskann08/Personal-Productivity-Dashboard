@@ -1,0 +1,78 @@
+<section class="page-overview premium-card">
+    <div class="page-overview__copy">
+        <p class="section-kicker">Task workspace</p>
+        <h2>Capture, organize, and complete work from one board.</h2>
+        <p>Use the form, filters, and drag-and-drop board below to keep your task flow clean and current.</p>
+    </div>
+    <div class="page-overview__meta">
+        <div class="overview-tile"><span>Create</span><strong>New tasks</strong></div>
+        <div class="overview-tile"><span>Filter</span><strong>Priority and date</strong></div>
+        <div class="overview-tile"><span>Move</span><strong>Pending to done</strong></div>
+    </div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Create</p><h3>Add a task</h3></div></div>
+        <div class="feature-banner">
+            <div>
+                <strong>Fast capture</strong>
+                <p>Add work here, then drag it between columns and update status instantly.</p>
+            </div>
+            <span class="badge badge--progress">Live updates</span>
+        </div>
+        <form method="post" action="/tasks/add" class="form-grid">
+            <label class="field field--full"><span>Task title</span><input type="text" name="title" required></label>
+            <label class="field field--full"><span>Description</span><textarea name="description" rows="4"></textarea></label>
+            <label class="field"><span>Category</span><input type="text" name="category" list="task-categories"><datalist id="task-categories">{{category_options}}</datalist></label>
+            <label class="field"><span>Priority</span><select name="priority">{{priority_options}}</select></label>
+            <label class="field field--full"><span>Deadline</span><input type="date" name="due_date"></label>
+            <button class="btn" type="submit">Add Task</button>
+        </form>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Summary</p><h3>Task statistics</h3></div></div>
+        <div class="mini-grid">{{summary_cards}}</div>
+    </article>
+</section>
+
+<section class="panel premium-card">
+    <div class="panel-head"><div><p class="section-kicker">Search and filter</p><h3>Find tasks quickly</h3></div></div>
+    <form method="get" action="/tasks" class="task-filter-grid">
+        <label class="field">
+            <span>Search</span>
+            <input type="text" name="search" value="{{search_value}}" placeholder="Search title or description">
+        </label>
+        <label class="field">
+            <span>Priority</span>
+            <select name="priority">{{filter_priority_options}}</select>
+        </label>
+        <label class="field">
+            <span>Date</span>
+            <input type="date" name="date" value="{{date_value}}">
+        </label>
+        <button class="btn" type="submit">Apply Filters</button>
+    </form>
+</section>
+
+<section class="filter-row">{{filters}}</section>
+
+<section class="panel premium-card">
+    <div class="panel-head"><div><p class="section-kicker">Drag and drop</p><h3>Move tasks by status</h3></div></div>
+    <div class="drag-board">
+        <div class="drag-column" data-drop-zone="pending">
+            <div class="drag-column__head">
+                <h4>Pending</h4>
+                <span class="badge badge--pending">To do</span>
+            </div>
+            <div class="item-list">{{pending_task_rows}}</div>
+        </div>
+        <div class="drag-column" data-drop-zone="done">
+            <div class="drag-column__head">
+                <h4>Completed</h4>
+                <span class="badge badge--done">Done</span>
+            </div>
+            <div class="item-list">{{completed_task_rows}}</div>
+        </div>
+    </div>
+</section>

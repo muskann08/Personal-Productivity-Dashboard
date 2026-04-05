@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <link rel="stylesheet" href="/static/style.css?v={{asset_version}}">
+</head>
+<body data-page="{{page_slug}}" data-live-refresh="30000">
+    <div class="page-glow page-glow--left"></div>
+    <div class="page-glow page-glow--right"></div>
+    <div class="app-noise"></div>
+    <header class="mobile-header">
+        <a href="/dashboard" class="logo logo--mobile">PPD</a>
+        <div class="mobile-actions">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">Theme</button>
+            <button type="button" class="menu-button" data-nav-toggle>Menu</button>
+        </div>
+    </header>
+    <div class="layout">
+        <aside class="sidebar" data-sidebar>
+            <div class="sidebar-top">
+                <a href="/dashboard" class="logo-block">
+                    <div class="logo-mark">PPD</div>
+                    <div class="logo-copy">
+                        <strong>Personal Productivity</strong>
+                        <span>Connected workspace</span>
+                    </div>
+                </a>
+                <button type="button" class="sidebar-collapse" data-sidebar-collapse aria-label="Collapse sidebar">&#9776;</button>
+            </div>
+            <div class="sidebar-body">
+            <section class="sidebar-section sidebar-section--nav">
+                <p class="sidebar-label">Navigation</p>
+                <nav class="sidebar-nav">{{nav_links}}</nav>
+                <form method="post" action="/logout" class="sidebar-nav-action">
+                    <button class="btn btn--secondary sidebar-logout" type="submit">Logout</button>
+                </form>
+            </section>
+            <div class="focus-card premium-card">
+                <p class="section-kicker">Workspace</p>
+                <h3>Everything updates from one dashboard.</h3>
+                <p>Tasks, habits, goals, analytics, and calendar data stay in sync.</p>
+            </div>
+            <div class="sidebar-footer sidebar-section">
+                <p class="sidebar-label">Overview</p>
+                <div class="mini-status premium-card">
+                    <span>Today</span>
+                    <strong>{{today_label}}</strong>
+                </div>
+                <div class="mini-status premium-card">
+                    <span>Signed in as</span>
+                    <strong>{{user_email}}</strong>
+                </div>
+                <button type="button" class="theme-toggle" data-theme-toggle>Dark / Light</button>
+                <div class="mini-status premium-card">
+                    <span>Streak</span>
+                    <strong>{{streak_value}} days</strong>
+                </div>
+            </div>
+            </div>
+        </aside>
+        <main class="content">
+            <div class="content-shell">
+            <section class="page-header">
+                <div>
+                    <p class="section-kicker">{{page_kicker}}</p>
+                    <h1>{{page_title}}</h1>
+                    <p class="welcome-line">{{greeting_text}}, {{user_name}} <span class="wave-hand">&#128075;</span></p>
+                </div>
+                <div class="header-tools">
+                    <div class="notification-anchor">
+                    <button type="button" class="notification-box premium-card" data-notification-toggle aria-expanded="false" aria-label="Open notification preview">
+                        <div class="notification-head">
+                            <span class="notification-bell">&#128276;</span>
+                            <strong class="notification-count" data-notification-count>{{notification_count}}</strong>
+                        </div>
+                        <small>Notifications</small>
+                    </button>
+                    <section class="notification-dropdown premium-card" data-notification-panel hidden>
+                        <div class="panel-head">
+                            <div>
+                                <p class="section-kicker">Notifications</p>
+                                <h3>Quick preview</h3>
+                            </div>
+                        </div>
+                        <div class="notification-list notification-list--dropdown">{{notification_preview}}</div>
+                        <div class="action-row">
+                            <a href="{{notification_link}}" class="btn">Open Center</a>
+                            <form method="post" action="{{pending_email_link}}"><button class="btn btn--secondary" type="submit">Email Pending</button></form>
+                        </div>
+                    </section>
+                    </div>
+                    <button type="button" class="profile-box premium-card" data-theme-toggle>
+                        <span>Theme</span>
+                        <strong>Toggle View</strong>
+                        <small>Switch light and dark mode</small>
+                    </button>
+                </div>
+            </section>
+            <div class="flash-list">{{flash}}</div>
+            <div class="page-content">{{content}}</div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js?v={{asset_version}}"></script>
+</body>
+</html>

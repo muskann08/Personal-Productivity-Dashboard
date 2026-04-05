@@ -1,0 +1,88 @@
+<section class="page-overview premium-card">
+    <div class="page-overview__copy">
+        <p class="section-kicker">Settings workspace</p>
+        <h2>Review your account and workspace setup.</h2>
+        <p>Check account status, monitor workspace totals, and jump back into the dashboard whenever you need a quick overview.</p>
+    </div>
+    <div class="page-overview__meta">
+        <div class="overview-tile"><span>Account</span><strong>Secure session</strong></div>
+        <div class="overview-tile"><span>Workspace</span><strong>Current totals</strong></div>
+        <div class="overview-tile"><span>Theme</span><strong>Toggle instantly</strong></div>
+    </div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Account</p><h3>User details</h3></div></div>
+        <div class="item-list">
+            <div class="list-card premium-card">
+                <div class="list-card__top"><h4>{{user_email}}</h4><span class="badge badge--progress">Active</span></div>
+                <p>Your account is protected with hashed passwords and session-based login.</p>
+            </div>
+            <div class="list-card premium-card">
+                <div class="list-card__top"><h4>Session flow</h4><span class="badge badge--pending">Direct</span></div>
+                <p>Login sends you straight to the dashboard.</p>
+            </div>
+        </div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Workspace</p><h3>App summary</h3></div></div>
+        <div class="settings-switches">
+            <button type="button" class="settings-toggle" data-theme-toggle>
+                <span>Instant theme switch</span>
+                <strong>Dark / Light</strong>
+            </button>
+            <a href="/dashboard" class="settings-toggle">
+                <span>Dashboard</span>
+                <strong>Open productivity overview</strong>
+            </a>
+        </div>
+        <div class="mini-grid">
+            <div class="mini-card"><h4>{{task_total}}</h4><p>Total tasks</p></div>
+            <div class="mini-card"><h4>{{goal_total}}</h4><p>Total goals</p></div>
+            <div class="mini-card"><h4>{{habit_total}}</h4><p>Total habits</p></div>
+            <div class="mini-card"><h4>Live</h4><p>Auto refresh enabled</p></div>
+        </div>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Email alerts</p><h3>Pending reminder settings</h3></div></div>
+        <form method="post" action="/settings/reminders" class="form-grid">
+            <label class="field field--full">
+                <span>SMTP status</span>
+                <input type="text" value="{{smtp_status}}" readonly>
+            </label>
+            <label class="field">
+                <span>Automatic pending reminder</span>
+                <select name="pending_enabled">
+                    <option value="no" {{pending_enabled_no_selected}}>Disabled</option>
+                    <option value="yes" {{pending_enabled_yes_selected}}>Enabled</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Daily reminder hour</span>
+                <select name="reminder_hour">{{reminder_hour_options}}</select>
+            </label>
+            <label class="field field--full">
+                <span>Current status</span>
+                <input type="text" value="{{reminder_status}} | Scheduled: {{reminder_time_label}} | Pending tasks: {{pending_count}} | Last sent: {{last_sent_on}}" readonly>
+            </label>
+            <button class="btn" type="submit">Save reminder settings</button>
+        </form>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Setup</p><h3>What you need</h3></div></div>
+        <div class="report-list">
+            <div class="report-item premium-card">
+                <div class="report-item__top"><span>SMTP host</span><strong>Provider server</strong></div>
+                <p>Add environment values like `PPD_SMTP_HOST`, `PPD_SMTP_PORT`, `PPD_SMTP_USER`, `PPD_SMTP_PASS`, and `PPD_EMAIL_FROM` before using real email alerts.</p>
+            </div>
+            <div class="report-item premium-card">
+                <div class="report-item__top"><span>Trigger</span><strong>Send now or daily</strong></div>
+                <p>Notifications can send emails immediately, and the built-in background sender can deliver one pending-task email each day at 08:00 AM or 08:00 PM. If the app is already running, or opens later that day after the scheduled time, it will send the reminder on the first eligible check.</p>
+            </div>
+        </div>
+    </article>
+</section>

@@ -1,0 +1,39 @@
+<section class="page-overview premium-card">
+    <div class="page-overview__copy">
+        <p class="section-kicker">Habit workspace</p>
+        <h2>Build consistency with simple daily check-ins.</h2>
+        <p>Create habits, track weekly targets, and review completion progress without leaving the page.</p>
+    </div>
+    <div class="page-overview__meta">
+        <div class="overview-tile"><span>Create</span><strong>Daily habits</strong></div>
+        <div class="overview-tile"><span>Track</span><strong>Weekly target</strong></div>
+        <div class="overview-tile"><span>Maintain</span><strong>Streak momentum</strong></div>
+    </div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Add habit</p><h3>Create a habit</h3></div></div>
+        <form method="post" action="/habits/add" class="form-grid">
+            <label class="field field--full"><span>Habit title</span><input type="text" name="title" required></label>
+            <label class="field field--full"><span>Description</span><textarea name="description" rows="4"></textarea></label>
+            <label class="field field--full"><span>Target days per week</span><input type="number" name="target_days" min="1" max="7" value="7"></label>
+            <button class="btn" type="submit">Add Habit</button>
+        </form>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Streaks</p><h3>Habit statistics</h3></div></div>
+        <div class="feature-banner feature-banner--habit">
+            <div>
+                <strong>Weekly progress</strong>
+                <p>Track completions, targets, and today's status in one list.</p>
+            </div>
+            <span class="badge badge--done">Keep going</span>
+        </div>
+        <div class="mini-grid">{{summary_cards}}</div>
+    </article>
+</section>
+<section class="panel premium-card">
+    <div class="panel-head"><div><p class="section-kicker">Habit list</p><h3>Track habits</h3></div></div>
+    <div class="item-list">{{habit_rows}}</div>
+</section>

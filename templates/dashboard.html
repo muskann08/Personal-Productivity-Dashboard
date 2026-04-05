@@ -1,0 +1,209 @@
+<section class="hero-panel premium-hero">
+    <div class="hero-copy">
+        <p class="section-kicker">Main overview</p>
+        <h2>Your workday, organized in one place.</h2>
+        <div class="hero-badges">
+            <span class="hero-chip">Tasks</span>
+            <span class="hero-chip">Habits</span>
+            <span class="hero-chip">Goals</span>
+        </div>
+        <div class="action-row">
+            <a href="/tasks" class="btn">Manage Tasks</a>
+            <a href="/analytics" class="btn btn--secondary">View Analytics</a>
+            <a href="/calendar" class="btn btn--ghost">Open Calendar</a>
+        </div>
+    </div>
+    <div class="score-card score-card--hero premium-card">
+        <span>Productivity score</span>
+        <strong data-count-up>{{productivity}}%</strong>
+        <p>{{habit_today}} habits done today and {{goal_total}} goals in progress.</p>
+        <div class="score-rings">
+            <div class="score-ring">
+                <small>Focus</small>
+                <strong data-count-up>{{daily_progress}}%</strong>
+            </div>
+            <div class="score-ring">
+                <small>Streak</small>
+                <strong data-count-up>{{streak_value}}</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">{{stats_cards}}</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Quick add</p>
+                <h3>Add task instantly</h3>
+            </div>
+        </div>
+        <form method="post" action="/dashboard/quick-task" class="quick-add-row glass-form">
+            <label class="sr-only" for="dashboard-quick-task-title">Task title</label>
+            <input id="dashboard-quick-task-title" type="text" name="title" placeholder="Enter a new task" required>
+            <button class="btn" type="submit">Add Task</button>
+        </form>
+        <div class="progress-card">
+            <div class="panel-head">
+                <div>
+                    <p class="section-kicker">Daily progress</p>
+                    <h3>{{daily_completed}} of {{daily_target}} tasks completed today</h3>
+                </div>
+            </div>
+            <div class="progress progress--large">
+                <div class="progress__fill progress__fill--pulse" style="width: {{daily_progress}}%"></div>
+            </div>
+        </div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Recent activity</p>
+                <h3>Latest actions</h3>
+            </div>
+        </div>
+        <div class="item-list">{{activity_cards}}</div>
+    </article>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Pomodoro</p>
+                <h3>Focus timer</h3>
+            </div>
+        </div>
+        <div class="pomodoro-card" data-pomodoro>
+            <div class="pomodoro-ring">
+                <svg viewBox="0 0 120 120" class="pomodoro-ring__svg" aria-hidden="true">
+                    <circle class="pomodoro-ring__track" cx="60" cy="60" r="52"></circle>
+                    <circle class="pomodoro-ring__progress" cx="60" cy="60" r="52" data-pomodoro-ring></circle>
+                </svg>
+                <strong class="pomodoro-time" data-pomodoro-time>25:00</strong>
+            </div>
+            <div class="pomodoro-meta">
+                <span class="badge badge--progress" data-pomodoro-mode>Focus</span>
+                <span class="pomodoro-status" data-pomodoro-status>25 min focus session</span>
+            </div>
+            <div class="action-row">
+                <button class="btn" type="button" data-pomodoro-start>Start</button>
+                <button class="btn btn--secondary" type="button" data-pomodoro-pause>Pause</button>
+                <button class="btn btn--success" type="button" data-pomodoro-reset>Reset</button>
+            </div>
+        </div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Streak tracking</p>
+                <h3>Consistency matters</h3>
+            </div>
+        </div>
+        <div class="streak-card">
+            <strong>{{streak_value}} day streak</strong>
+            <p>{{streak_status_text}}</p>
+            <div class="streak-mini-grid">
+                <div class="streak-mini-card">
+                    <span>Best streak</span>
+                    <strong>{{streak_best_value}}</strong>
+                </div>
+                <div class="streak-mini-card">
+                    <span>Done today</span>
+                    <strong>{{streak_today_value}}</strong>
+                </div>
+                <div class="streak-mini-card">
+                    <span>Active days</span>
+                    <strong>{{streak_active_days}}/7</strong>
+                </div>
+            </div>
+            <div class="streak-week-row">{{streak_week_marks}}</div>
+            <small class="streak-last-done">Last completion: {{streak_last_completed}}</small>
+        </div>
+    </article>
+</section>
+
+<section class="grid-three">
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Mini calendar</p>
+                <h3>Upcoming week</h3>
+            </div>
+            <a href="/calendar" class="btn btn--secondary">Open</a>
+        </div>
+        <div class="calendar-mini-grid">{{dashboard_calendar_preview}}</div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Recent habits</p>
+                <h3>Weekly habit health</h3>
+            </div>
+            <a href="/habits" class="btn btn--secondary">Manage</a>
+        </div>
+        <div class="preview-list">{{habit_preview_rows}}</div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Goals</p>
+                <h3>Goal progress</h3>
+            </div>
+            <a href="/goals" class="btn btn--secondary">Review</a>
+        </div>
+        <div class="preview-list">{{goal_preview_rows}}</div>
+    </article>
+</section>
+
+<section class="grid-three">
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Trend</p>
+                <h3>Productivity trend</h3>
+            </div>
+        </div>
+        <canvas id="dashboardTrendChart" aria-label="Dashboard productivity trend chart">Dashboard productivity trend chart</canvas>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Status</p>
+                <h3>Completed vs pending</h3>
+            </div>
+        </div>
+        <canvas id="dashboardCompletionChart" aria-label="Dashboard completed versus pending chart">Dashboard completed versus pending chart</canvas>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Weekly output</p>
+                <h3>Tasks per week</h3>
+            </div>
+        </div>
+        <canvas id="dashboardWeeklyChart" aria-label="Dashboard weekly output chart">Dashboard weekly output chart</canvas>
+    </article>
+</section>
+
+<section class="panel premium-card">
+    <div class="panel-head">
+        <div>
+            <p class="section-kicker">Recent tasks</p>
+            <h3>Latest task updates</h3>
+        </div>
+    </div>
+    <div class="item-list">{{task_cards}}</div>
+</section>
+
+<script>
+window.ppdDashboardData = {
+  trendLabels: {{trend_labels}},
+  trendValues: {{trend_values}},
+  weeklyLabels: {{weekly_labels}},
+  weeklyValues: {{weekly_values}},
+  completionValues: {{completion_values}}
+};
+</script>

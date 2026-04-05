@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <link rel="stylesheet" href="/static/style.css?v={{asset_version}}">
+</head>
+<body class="auth-body">
+    <div class="page-glow page-glow--left"></div>
+    <div class="page-glow page-glow--right"></div>
+    <div class="app-noise"></div>
+    <main class="auth-shell">
+        <section class="auth-brand premium-card">
+            <div class="auth-brand__top">
+                <div class="logo-mark">PPD</div>
+                <div class="auth-status-pill">Secure workspace</div>
+            </div>
+            <p class="section-kicker">Secure access</p>
+            <h1>Personal Productivity Dashboard</h1>
+            <div class="auth-visual premium-card">
+                <div class="orbital orbital--one"></div>
+                <div class="orbital orbital--two"></div>
+                <div class="orbit-card orbit-card--primary">
+                    <span>Tasks</span>
+                    <strong>Track</strong>
+                    <small>Create and complete work from one place</small>
+                </div>
+                <div class="orbit-card orbit-card--secondary">
+                    <span>Habits + Goals</span>
+                    <strong>Review</strong>
+                    <small>Keep progress visible every day</small>
+                </div>
+                <div class="orbit-grid">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="auth-highlights">
+                <div class="mini-card premium-card"><h4>Secure</h4><p>Passwords are hashed and each session stays linked to your account.</p></div>
+                <div class="mini-card premium-card"><h4>Connected</h4><p>Tasks, habits, goals, analytics, and calendar use the same data.</p></div>
+                <div class="mini-card premium-card"><h4>Direct</h4><p>After login you go straight to the dashboard.</p></div>
+            </div>
+        </section>
+        <section class="auth-card premium-card">
+            <p class="section-kicker">Account</p>
+            <h2>{{auth_heading}}</h2>
+            <div class="flash-list">{{flash}}</div>
+            <form method="post" action="{{form_action}}" class="form-grid auth-form">
+                <label class="field field--full">
+                    <span>Email</span>
+                    <input type="email" name="email" value="{{email_value}}" required placeholder="you@example.com">
+                </label>
+                <label class="field field--full">
+                    <span>Password</span>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </label>
+                {{remember_me}}
+                <button class="btn auth-submit" type="submit">{{submit_label}}</button>
+            </form>
+            {{google_login_block}}
+            <div class="auth-switch">
+                <span>{{switch_text}}</span>
+                <a href="{{switch_link}}">{{switch_label}}</a>
+            </div>
+            <div class="auth-rules">
+                <strong>Password rules</strong>
+                <p>{{password_rules_text}}</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

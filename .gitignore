@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+ppd-smoke-*/
+instance/*.db
+instance/*.db-journal
+instance/email.local.json
+instance/google_oauth.local.json

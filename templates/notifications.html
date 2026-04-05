@@ -1,0 +1,61 @@
+<section class="hero-panel premium-hero hero-panel--compact">
+    <div class="hero-copy">
+        <p class="section-kicker">Notification center</p>
+        <h2>All reminders and status updates in one place.</h2>
+        <div class="hero-badges">
+            <span class="hero-chip">Due today</span>
+            <span class="hero-chip">Overdue</span>
+            <span class="hero-chip">Progress</span>
+        </div>
+    </div>
+    <div class="score-card score-card--hero premium-card">
+        <span>Quick action</span>
+        <strong>Review alerts</strong>
+        <p>Send a real summary or pending-task reminder email using the configured SMTP account.</p>
+        <p class="page-description">SMTP status: {{smtp_status}}</p>
+        <div class="action-row">
+            <form method="post" action="{{email_summary_link}}"><button class="btn" type="submit">Email Summary</button></form>
+            <form method="post" action="{{pending_email_link}}"><button class="btn btn--secondary" type="submit">Email Pending</button></form>
+        </div>
+    </div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Summary</p>
+                <h3>Current status</h3>
+            </div>
+        </div>
+        <div class="mini-grid">{{summary_cards}}</div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head">
+            <div>
+                <p class="section-kicker">Tips</p>
+                <h3>Stay on top of work</h3>
+            </div>
+        </div>
+        <div class="report-list">
+            <div class="report-item premium-card">
+                <div class="report-item__top"><span>Tasks</span><strong>Check daily</strong></div>
+                <p>Use the Tasks page to complete or reschedule pending items quickly.</p>
+            </div>
+            <div class="report-item premium-card">
+                <div class="report-item__top"><span>Calendar</span><strong>Plan ahead</strong></div>
+                <p>Review upcoming due dates in Calendar before they become overdue.</p>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="panel premium-card">
+    <div class="panel-head">
+        <div>
+            <p class="section-kicker">Alerts</p>
+            <h3>Notification feed</h3>
+        </div>
+    </div>
+    <div class="notification-list notification-list--page">{{notification_rows}}</div>
+</section>

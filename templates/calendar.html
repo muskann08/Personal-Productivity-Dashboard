@@ -1,0 +1,50 @@
+<section class="page-overview premium-card">
+    <div class="page-overview__copy">
+        <p class="section-kicker">Calendar workspace</p>
+        <h2>See upcoming due dates and plan your next moves.</h2>
+        <p>Switch between month and week views, inspect a selected day, and add scheduled work directly from the calendar.</p>
+    </div>
+    <div class="page-overview__meta">
+        <div class="overview-tile"><span>Browse</span><strong>Month or week</strong></div>
+        <div class="overview-tile"><span>Inspect</span><strong>Selected date</strong></div>
+        <div class="overview-tile"><span>Schedule</span><strong>Add calendar tasks</strong></div>
+    </div>
+</section>
+
+<section class="panel premium-card">
+    <div class="calendar-toolbar">
+        <div>
+            <p class="section-kicker">Planner</p>
+            <h3>{{calendar_label}}</h3>
+        </div>
+        <div class="calendar-toolbar__actions">
+            <a href="/calendar?month={{prev_month}}&view=month" class="btn btn--ghost">Previous</a>
+            <a href="/calendar?month={{month_value}}&view=month" class="filter-chip {{view_month_class}}">Month</a>
+            <a href="/calendar?month={{month_value}}&date={{selected_date}}&view=week" class="filter-chip {{view_week_class}}">Week</a>
+            <a href="/calendar?month={{next_month}}&view=month" class="btn btn--ghost">Next</a>
+        </div>
+    </div>
+    <div class="calendar-weekdays">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+    <div class="calendar-grid">{{calendar_cells}}</div>
+</section>
+
+<section class="grid-two">
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Selected date</p><h3>{{selected_label}}</h3></div></div>
+        <div class="item-list">{{selected_tasks}}</div>
+    </article>
+    <article class="panel premium-card">
+        <div class="panel-head"><div><p class="section-kicker">Add from calendar</p><h3>Create task on selected date</h3></div></div>
+        <form method="post" action="/calendar/add-task" class="form-grid">
+            <input type="hidden" name="month" value="{{month_value}}">
+            <label class="field field--full"><span>Task title</span><input type="text" name="title" required></label>
+            <label class="field field--full"><span>Description</span><textarea name="description" rows="3"></textarea></label>
+            <label class="field"><span>Category</span><input type="text" name="category" value="Calendar"></label>
+            <label class="field"><span>Priority</span><select name="priority"><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></label>
+            <label class="field field--full"><span>Date</span><input type="date" name="due_date" value="{{selected_date}}" required></label>
+            <button class="btn" type="submit">Add Task</button>
+        </form>
+    </article>
+</section>

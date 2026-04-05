@@ -1,0 +1,21 @@
+<section class="panel panel--narrow premium-card">
+    <div class="panel-head">
+        <div>
+            <p class="section-kicker">Edit task</p>
+            <h3>Update task</h3>
+        </div><a href="/tasks" class="text-link">Back</a>
+    </div>
+    <form method="post" action="/tasks/update?id={{task_id}}" class="form-grid">
+        <label class="field field--full"><span>Task title</span><input type="text" name="title" value="{{task_title}}"
+                required></label>
+        <label class="field field--full"><span>Description</span><textarea name="description"
+                rows="4">{{task_description}}</textarea></label>
+        <label class="field"><span>Category</span><input type="text" name="category" value="{{task_category}}"
+                list="task-categories"><datalist id="task-categories">{{category_options}}</datalist></label>
+        <label class="field"><span>Priority</span><select name="priority">{{priority_options}}</select></label>
+        <label class="field field--full"><span>Due date</span><input type="date" name="due_date"
+                value="{{task_due_date}}"></label>
+        <div class="action-row"><button class="btn" type="submit">Save Changes</button><a href="/tasks"
+                class="btn btn--ghost">Cancel</a></div>
+    </form>
+</section>
